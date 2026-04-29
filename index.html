@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chen Huiye | Portfolio Archive 2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --accent: #00d2ff;
+            --bg: #050505;
+            --serif: 'Source Serif 4', serif;
+            --sans: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: #ffffff;
+            font-family: var(--sans);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .nature-serif {
+            font-family: var(--serif);
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            filter: blur(10px);
+            transition: all 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+            filter: blur(0);
+        }
+
+        .line-border {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .media-container {
+            overflow: hidden;
+            background: #000;
+            position: relative;
+        }
+
+        .media-container video,
+        .media-container img {
+            transition: transform 1.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .media-container:hover video,
+        .media-container:hover img {
+            transform: scale(1.03);
+        }
+
+        #bg-image {
+            background-image: url('./assets/浮云的简单旅行1.jpg');
+            background-size: cover;
+            background-position: center;
+            /* 滤镜：降低亮度并轻微模糊，确保文字可读性 */
+            filter: brightness(0.25) saturate(0.7) blur(4px);
+            transform: scale(1.1);
+            transition: opacity 3s cubic-bezier(0.4, 0, 0.2, 1), transform 5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        #bg-image.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        ::-webkit-scrollbar {
+            width: 0;
+        }
+    </style>
+</head>
+
+<body class="selection:bg-blue-500/30">
+
+    <!-- 全屏背景图容器 -->
+    <div id="bg-image" class="fixed inset-0 -z-10 opacity-0 pointer-events-none"></div>
+
+    <!-- 极简导航 -->
+    <nav class="fixed top-0 w-full z-50 mix-blend-difference px-8 py-6 flex justify-between items-center text-white/60">
+        <div class="nature-serif italic font-bold text-lg tracking-tight">不期待，不懈怠</div>
+        <div class="hidden md:flex gap-10 mono text-[10px] uppercase tracking-[0.3em]">
+            <a href="#hero" class="hover:text-white transition-all">Intro</a>
+            <a href="#masterpiece" class="hover:text-white transition-all">Thesis</a>
+            <a href="#waic" class="hover:text-white transition-all">Exhibition</a>
+            <a href="#dexterous" class="hover:text-white transition-all">Control</a>
+        </div>
+    </nav>
+
+    <!-- Section 1: Hero & Intro -->
+    <section id="hero" class="min-h-screen flex items-center justify-center px-6 pt-20">
+        <div class="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-8 reveal">
+                <div class="space-y-6 max-w-xl">
+                    <!-- 愿景引言：从物理回响升华为社会价值 -->
+                    <p class="text-xl lg:text-2xl nature-serif italic text-white/80 leading-relaxed">
+                        “我一直在思考，如何让数字空间的智能，超越算法的边界，成为守护生命与效率的普惠力量。”
+                    </p>
+
+                    <!-- 核心自述：强调 Time Saver & Life Saver 的跨界定位 -->
+                    <p class="text-l lg:text-xl text-white/50 leading-loose text-justify font-light">
+                        我是陈辉烨，香港科技大学资讯科技硕士。我是一名跨界开发者，游走于“Agent开发”、“具身智能”与“AI产品定义”之间。
+                        对我而言，技术的终极浪漫在于其社会属性：无论是通过智能体决策极大地释放人类带宽（<span class="text-blue-400/80 italic">Time
+                            Saver</span>），还是利用具身感知在辅助医疗与应急救援中守卫尊严（<span class="text-blue-400/80 italic">Life
+                            Saver</span>）。我致力于构建真实可用的系统，让实验室的每一行代码，都能转化为守护生命与提升社会效率的实感价值。
+                    </p>
+                </div>
+            </div>
+            <div class="lg:col-span-4 reveal" style="transition-delay: 300ms;">
+                <div class="line-border p-8 backdrop-blur-sm relative bg-white/[0.02]">
+                    <div class="mono text-[10px] text-blue-500 mb-6 tracking-widest uppercase">Initializing...</div>
+                    <div id="terminal" class="mono text-sm text-white/40 leading-relaxed min-h-[120px]"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: The Masterpiece (核心毕设) -->
+    <section id="masterpiece" class="py-32 bg-white/[0.01] border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 reveal">
+                <div class="max-w-2xl">
+                    <span class="mono text-blue-500 text-xs tracking-[0.5em] mb-4 block uppercase">Core Research</span>
+                    <h2 class="nature-serif text-5xl font-bold tracking-tight mb-6 italic">The Masterpiece</h2>
+                    <p class="text-white/40 text-sm leading-loose">
+                        作为学术生涯的重要里程碑，该项目探索了具身智能在复杂生活场景中的落地可能性。通过 LangGraph 构建闭环决策系统，让机器人具备了真正的“任务常识”。
+                    </p>
+                </div>
+                <div class="mono text-[9px] opacity-20 text-right mt-6 tracking-widest uppercase">Master Thesis // 2025
+                    Core</div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                <div class="lg:col-span-8 reveal order-2 lg:order-1">
+                    <div class="media-container aspect-video line-border p-1 bg-white/5 shadow-2xl">
+                        <video controls autoplay loop muted playsinline class="w-full h-full object-cover">
+                            <source src="./assets/feeding_agent_demo.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+                <div class="lg:col-span-4 reveal order-1 lg:order-2 space-y-8">
+                    <span class="mono text-blue-500 text-xs tracking-widest uppercase">Fig. 1: Master Thesis // Life
+                        Saver</span>
+                    <h3
+                        class="nature-serif text-4xl font-bold italic underline decoration-blue-500/30 underline-offset-8">
+                        辅助进食智能体</h3>
+                    <p class="text-gray-400 text-sm leading-loose text-justify italic font-light">
+                        基于LangGraph的闭环Agent。通过语义理解与主动观察（Active Observation），实现了在非结构化环境下自动修复、重规划的“任务常识”。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: WAIC 2025 Exhibition (视频 + 照片双重展示) -->
+    <section id="waic" class="py-32 px-6 lg:px-24">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 reveal">
+                <div class="max-w-2xl">
+                    <span class="mono text-blue-500 text-xs tracking-[0.5em] mb-4 block uppercase">External
+                        Recognition</span>
+                    <h2 class="nature-serif text-5xl font-bold tracking-tight mb-6 italic">WAIC 2025 Exhibition</h2>
+                    <p class="text-white/40 text-sm leading-loose">
+                        在上海世界人工智能大会现场展示“多模态机器人遥操作交互系统”。基于Orbbec双目相机实现高维度空间点位向机械臂动作空间的秒级映射，并获得现场高度关注。
+                    </p>
+                </div>
+                <div class="mono text-[9px] opacity-20 text-right mt-6 tracking-widest uppercase">Location: Shanghai //
+                    Exhibit_ID: 2025_01</div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch reveal">
+                <!-- 左侧：16:9 视频 (占 8 列) -->
+                <div class="lg:col-span-8">
+                    <div class="media-container aspect-video line-border shadow-2xl">
+                        <video autoplay loop muted playsinline
+                            class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all">
+                            <source src="./assets/waic2025_demo.mp4" type="video/mp4">
+                        </video>
+                        <div class="absolute bottom-4 left-4 mono text-[8px] text-blue-400 opacity-60">FIG 2.1:
+                            REAL-TIME LINKAGE FEED</div>
+                    </div>
+                </div>
+
+                <!-- 右侧：现场照片 (占 4 列) -->
+                <div class="lg:col-span-4 flex">
+                    <div class="media-container flex-grow line-border shadow-2xl relative">
+                        <img src="./assets/waic2025_pic.jpg" alt="WAIC 2025 Photo"
+                            class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all">
+                        <div class="absolute bottom-4 left-4 mono text-[8px] text-blue-400 opacity-60 uppercase">FIG
+                            2.2: EXHIBITION SCENE</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Dexterous Hand (傲意灵巧手控制) -->
+    <section id="dexterous" class="py-32 px-6 lg:px-24 bg-white/[0.01]">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+            <div class="lg:col-span-5 reveal space-y-8">
+                <span class="mono text-blue-500 text-xs tracking-widest uppercase">Fig. 3: Dexterous Manipulation</span>
+                <h3 class="nature-serif text-4xl font-bold italic">傲意灵巧手控制</h3>
+                <p class="text-gray-400 text-sm leading-loose text-justify italic font-light">
+                    使用APPLE VISION PRO 实现了从人类手部姿态向灵巧手（Oyi Hand）的精细化映射控制。
+                </p>
+                <div class="flex gap-4">
+                    <span
+                        class="px-3 py-1 bg-white/5 border border-white/10 text-[9px] mono opacity-60 rounded">HAPTIC_FEEDBACK</span>
+                    <span
+                        class="px-3 py-1 bg-white/5 border border-white/10 text-[9px] mono opacity-60 rounded">LOW_LATENCY</span>
+                </div>
+            </div>
+            <div class="lg:col-span-7 reveal">
+                <div class="media-container aspect-video line-border p-1 bg-white/5 shadow-2xl">
+                    <video controls autoplay loop muted playsinline class="w-full h-full object-cover">
+                        <source src="./assets/aoyi_hand_demo.mp4" type="video/mp4">
+                    </video>
+                    <div class="absolute top-4 right-4 mono text-[8px] opacity-30 uppercase">Hardware: Oyi Hand v2</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Matrix -->
+    <section id="matrix" class="py-32 px-6">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-16 reveal">
+            <div class="space-y-6">
+                <h4 class="nature-serif text-2xl font-bold italic">Strategy & Product</h4>
+                <p class="text-xs text-white/40 leading-relaxed">定义 Agent 与具身智能交互的新范式。从用户痛点切入，将复杂学术概念转化为可落地的 Time Saver
+                    产品。</p>
+                <div class="h-px w-full bg-white/10"></div>
+            </div>
+            <div class="space-y-6">
+                <h4 class="nature-serif text-2xl font-bold italic">Agent & Backend</h4>
+                <p class="text-xs text-white/40 leading-relaxed">精通 LangGraph 状态机编排。开发高并发异步后端系统，支持 RAG 策略与多步任务 Tool
+                    Calling。</p>
+                <div class="h-px w-full bg-white/10"></div>
+            </div>
+            <div class="space-y-6">
+                <h4 class="nature-serif text-2xl font-bold italic">Embodied Science</h4>
+                <p class="text-xs text-white/40 leading-relaxed">掌握从视觉感知到运动规划的底层算法。在效能工程中实现了 9 倍的文件检索性能提升。</p>
+                <div class="h-px w-full bg-white/10"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-24 text-center px-6 border-t border-white/5">
+        <div class="reveal">
+            <h2 class="nature-serif text-3xl italic mb-12">Stay hungry, stay foolish.</h2>
+            <div class="flex justify-center gap-12 mono text-[10px] tracking-[0.4em] opacity-30 mb-16">
+                <a href="mailto:chenhuiye3311@163.com">EMAIL</a>
+                <a href="#">GITHUB</a>
+                <a href="#">LINKEDIN</a>
+            </div>
+            <p class="mono text-[8px] opacity-10 uppercase tracking-widest">© 2024 CHEN HUIYE // BUILT FOR HUMANITY</p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        const terminalLines = [
+            "> Initializing CHEN HUIYE Protocol...",
+            "> Profile: HKUST MscIT Candidate",
+            "> Achievement: WAIC 2025 Exhibitor",
+            "> Mission: Time Saver & Life Saver",
+            "> Status: [STAY HUNGRY]",
+            "> [OK]"
+        ];
+
+        const terminal = document.getElementById('terminal');
+        let l = 0, c = 0;
+
+        function type() {
+            if (l < terminalLines.length) {
+                if (c < terminalLines[l].length) {
+                    terminal.innerHTML += terminalLines[l].charAt(c);
+                    c++;
+                    setTimeout(type, 18);
+                } else {
+                    terminal.innerHTML += "<br>";
+                    l++; c = 0;
+                    setTimeout(type, 280);
+                }
+            } else {
+                // 打字机完成后，触发背景图显示
+                document.getElementById('bg-image').classList.add('visible');
+            }
+        }
+
+        window.onload = () => {
+            setTimeout(type, 800);
+            const observer = new IntersectionObserver(e => e.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            }), { threshold: 0.1 });
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        };
+    </script>
+</body>
+
+</html>
